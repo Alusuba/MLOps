@@ -1,0 +1,24 @@
+steps:
+ - name: Checkout Code
+ uses: actions/checkout@v3
+
+- name: Set up Python
+ uses: actions/setup-python@v4
+ with:
+ python-version: 3.9
+
+ - name: Install Dependencies
+ run: |
+ python -m pip install --upgrade pip
+ pip install -r requirements.txt
+
+ train-model:
+ steps:
+ - name: Train Model
+ run: python train_model.py
+
+ - name: Save Model Artifact
+ uses: actions/upload-artifact@v3
+ with:
+ name: trained-model
+ path: models/
